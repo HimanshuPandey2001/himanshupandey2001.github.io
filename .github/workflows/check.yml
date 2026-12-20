@@ -1,0 +1,32 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate project entries and site assets
+        run: |
+          python tests/check.py
+          node --check docs/site.js
+          node --check docs/editor.js
+      - name: Run a clean Chrome session against the site
+        run: |
+          python -m pip install 'playwright>=1.50,<2'
+          python tests/browser.py

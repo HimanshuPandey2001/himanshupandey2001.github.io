@@ -1,0 +1,122 @@
+[
+  {
+    "id": "payflow",
+    "title": "PayFlow",
+    "category": "Pipelines",
+    "tags": [
+      "Python",
+      "SQL",
+      "Parquet"
+    ],
+    "summary": "Follow payment events through refunds, fees and settlement. See what changed when the same batch arrived twice.",
+    "question": "Does a repeated batch change a merchant payout?",
+    "flow": [
+      "Load two batches",
+      "Select valid states",
+      "Join KYC history",
+      "Settle by day"
+    ],
+    "result": "247 payment events produced 207 settlement rows and 6 quarantines. A repeat of batch 02 inserted zero events. The net payout held at ₹700,308.40.",
+    "checks": "Compared transaction and customer version counts, checked the payout equation on each row, and reconciled daily totals to the payment facts. The underlying warehouse uses SQLite.",
+    "limit": "One payment can have several events. The gap between event and transaction counts is not a duplicate count. No money moved.",
+    "lab": "payflow",
+    "source": "",
+    "demo": ""
+  },
+  {
+    "id": "fleetpulse",
+    "title": "FleetPulse",
+    "category": "Pipelines",
+    "tags": [
+      "Python",
+      "SQL",
+      "IoT"
+    ],
+    "summary": "Track cold-chain shipments and separate faulty sensor readings from real temperature excursions.",
+    "question": "Can an on-time shipment still have a temperature problem?",
+    "flow": [
+      "Read shipment changes",
+      "Check sensor packets",
+      "Match hub history",
+      "Compute deductions"
+    ],
+    "result": "24 telemetry packets became 19 accepted readings, 4 quarantines and 1 repeated ID. Seven shipments reached the reporting table.",
+    "checks": "Two waves delivered 19 and 5 packets. Reading the unchanged inputs again copied zero shipment rows and zero packets. One shipment had ₹24,640 freight less ₹3,600 delay and ₹20,400 spoilage deductions, leaving ₹640.",
+    "limit": "Local files and SQLite simulate storage, message partitions and checkpoints. No Azure resources were used for this run.",
+    "lab": "fleetpulse",
+    "source": "",
+    "demo": ""
+  },
+  {
+    "id": "retail",
+    "title": "Retail Lakehouse",
+    "category": "Pipelines",
+    "tags": [
+      "Python",
+      "SQLite",
+      "JSONL"
+    ],
+    "summary": "Turn order changes into current orders. Inspect bad inputs, earlier versions and the reports left after a rebuild.",
+    "question": "Why did 143 events produce 120 orders?",
+    "flow": [
+      "Read CSV and JSONL",
+      "Quarantine invalid rows",
+      "Rank valid updates",
+      "Export three reports"
+    ],
+    "result": "143 incoming events included 3 invalid records and 20 earlier versions. The 120 current orders yielded ₹773,311.90 in net revenue.",
+    "checks": "Two complete SQLite rebuilds produced matching metrics and three byte-identical CSV reports for daily sales, customers and categories. The check also verified one row per order.",
+    "limit": "The recorded run was a full rebuild. The small example below illustrates selection rules in your browser with fresh illustrative data.",
+    "lab": "retail",
+    "source": "",
+    "demo": ""
+  },
+  {
+    "id": "crm",
+    "title": "CRM Lead Funnel",
+    "category": "Analytics",
+    "tags": [
+      "SQL",
+      "Pandas",
+      "Streamlit"
+    ],
+    "summary": "Compare lead conversion across acquisition channels and see why the same wins can give you two different rates.",
+    "question": "Are 234 wins a 19.50% or a 40.21% conversion rate?",
+    "flow": [
+      "Rank events",
+      "Take first contact",
+      "Group by channel",
+      "Recalculate rates"
+    ],
+    "result": "Out of 1,200 created leads, 1,083 were contacted, 582 qualified and 234 were won. Overall wins use all leads as the denominator. Stage conversion uses the preceding stage.",
+    "checks": "All 15 non-empty channel combinations were compared with SQL exports. The empty state and a browser filter change were checked separately.",
+    "limit": "The synthetic generator links response time and qualification. These associations cannot establish real-world causation.",
+    "lab": "crm",
+    "source": "",
+    "demo": ""
+  },
+  {
+    "id": "quickmart",
+    "title": "QuickMart",
+    "category": "Labs",
+    "tags": [
+      "Python",
+      "PyArrow",
+      "SQLite"
+    ],
+    "summary": "Step through a paginated order feed, then read it again to see how a watermark limits repeated work.",
+    "question": "What does the next read return when the feed is unchanged?",
+    "flow": [
+      "Read API pages",
+      "Check record hashes",
+      "Validate orders",
+      "Write Parquet"
+    ],
+    "result": "Two waves streamed 6 and 3 records. The repeat returned 0. Eight distinct raw records produced 4 current orders and 2 quarantines. Delivered order value totalled ₹7,684.36.",
+    "checks": "Checked the stored watermark, order status rules and Parquet output. The clean installation check also ran all 11 lessons outside the source directory.",
+    "limit": "The feed is simulated. A strict timestamp cutoff can miss a late event. The database insert guard does not deduplicate the raw append-only file.",
+    "lab": "quickmart",
+    "source": "",
+    "demo": ""
+  }
+]

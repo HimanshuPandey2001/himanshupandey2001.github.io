@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Project editor · Himanshu Pandey</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:870px}main{padding:40px 0 70px}h2{margin-bottom:15px}p{margin-bottom:20px}
+h3{margin:25px 0 14px}label{display:block;font-weight:700;font-size:14px}
+input,select,textarea{width:100%;border:1px solid #bdc8da;border-radius:8px;margin:6px 0 0;padding:10px 12px;background:var(--paper);font-size:15px;font-weight:500}
+textarea{min-height:80px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}form{padding:8px 25px 25px;background:var(--back);border-radius:15px;border:1px solid var(--edge)}
+form>label{margin:16px 0}small{font-weight:500;color:var(--muted)}#final{margin:30px 0 0;padding-top:10px}
+#json{height:165px;font:13px/1.6 Consolas,monospace}#preview{overflow-wrap:anywhere}#msg{color:var(--success);font-weight:700}
+#picker{margin-bottom:16px}#err{color:#ac3020;font-weight:bold;margin:12px 0}
+@media(max-width:620px){.grid{grid-template-columns:1fr}form{padding:6px 16px 20px}header{justify-content:start}}
+</style>
+<script src="editor.js" defer></script>
+</head><body>
+<header class="wrap"><a class="brand" href="./"><img src="icon.svg" width="35" height="35" alt="">← Portfolio</a></header>
+<main class="wrap">
+<h2>Project editor<span>.</span></h2>
+<p lang="hi-Latn">Naya project add karo ya purani entry update karo. Form browser mein hi chalta hai. Website par kuch publish nahi hoga jab tak repo owner GitHub par changes commit na kare. Sirf public details daalo, kabhi password, token ya private URL nahi.</p>
+<label>Project<select id="picker" disabled><option>Loading projects…</option></select></label>
+<form id="project-form" hidden>
+<h3>1. Project card</h3>
+<div class="grid">
+<label>Project name<input name="title" maxlength="48" placeholder="Example: Inventory Trends" required></label>
+<label>Category<select name="category"><option>Pipelines</option><option>Analytics</option><option>Labs</option><option>Apps</option><option>Other</option></select></label>
+</div>
+<label>One short description<textarea name="summary" maxlength="200" placeholder="What does a visitor learn from this project?" required></textarea></label>
+<label>Tools <small>· 1–5, comma separated</small><input name="tags" maxlength="95" placeholder="Python, SQL" required></label>
+<h3>2. Project details</h3>
+<label>Question the project answers<input name="question" maxlength="130" placeholder="Which products ran out of stock last week?" required></label>
+<label>Data flow <small>· 2–4 steps, separate with a comma</small><input name="flow" maxlength="160" placeholder="Stock logs, Validate, Aggregate, Report" required></label>
+<label>Recorded result <small>· numbers you actually verified</small><textarea name="result" maxlength="600" required></textarea></label>
+<label>What did you test?<textarea name="checks" maxlength="550" required></textarea></label>
+<label>Limitations <small>· say what is simulated or unavailable</small><textarea name="limit" maxlength="400" required></textarea></label>
+<div class="grid">
+<label>Public source URL <small>· optional</small><input type="url" name="source" placeholder="https://github.com/…" maxlength="300"></label>
+<label>Verified demo URL <small>· optional</small><input type="url" name="demo" placeholder="https://…" maxlength="300"></label>
+</div>
+<p id="err" role="alert"></p>
+<button type="submit" class="button primary">Prepare update →</button>
+</form>
+<section id="final" hidden>
+<h3>3. Review &amp; publish</h3>
+<p id="preview"></p>
+<ol lang="hi-Latn"><li><b>Copy JSON</b> dabao. Isme sabhi projects hain.</li><li><b>Open GitHub editor</b> se file kholo. Editor ke andar Ctrl+A, phir Ctrl+V karo.</li><li>Diff check karo, phir <b>Commit changes</b> karo. Agar branch par PR banaya hai to uske merge ke baad site update hogi.</li><li>Pages build complete hone ke baad project link ko signed-out window mein check karo.</li></ol>
+<p>Refresh this editor before starting the next change. If somebody edited the file meanwhile, reload first to avoid losing their work.</p>
+<textarea id="json" readonly aria-label="Updated projects JSON"></textarea>
+<div class="controls"><button id="copy-json" class="button primary">Copy JSON</button><a class="button" target="_blank" rel="noopener" href="https://github.com/HimanshuPandey2001/himanshupandey2001.github.io/edit/main/docs/projects.json">Open GitHub editor ↗</a><button id="download" class="button">Download JSON</button></div>
+<p role="status" id="msg"></p>
+</section></main></body></html>
