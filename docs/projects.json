@@ -139,27 +139,5 @@
     "lab": "generic",
     "source": "https://github.com/HimanshuPandey2001/postgres-sql-de-zero-to-hero-public",
     "demo": "https://himanshupandey2001.github.io/postgres-sql-de-zero-to-hero-public/"
-  },
-  {
-    "id": "dataforge",
-    "title": "DataForge Academy",
-    "category": "Apps",
-    "summary": "Practice data engineering with lessons and browser-based coding exercises.",
-    "tags": [
-      "TypeScript",
-      "SQL",
-      "Python"
-    ],
-    "flow": [
-      "Select a lesson",
-      "Open a coding exercise"
-    ],
-    "question": "What can I explore?",
-    "result": "Practice data engineering with lessons and browser-based coding exercises.",
-    "checks": "Open the source to inspect the examples and tests.",
-    "limit": "Browser edition.",
-    "lab": "generic",
-    "source": "https://github.com/HimanshuPandey2001/dataforge-academy-public",
-    "demo": "https://himanshupandey2001.github.io/dataforge-academy-public/"
   }
 ]
