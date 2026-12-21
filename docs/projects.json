@@ -20,8 +20,8 @@
     "checks": "Compared transaction and customer version counts, checked the payout equation on each row, and reconciled daily totals to the payment facts. The underlying warehouse uses SQLite.",
     "limit": "One payment can have several events. The gap between event and transaction counts is not a duplicate count. No money moved.",
     "lab": "payflow",
-    "source": "",
-    "demo": ""
+    "source": "https://github.com/HimanshuPandey2001/payflow-lakehouse-public",
+    "demo": "https://himanshupandey2001.github.io/payflow-lakehouse-public/"
   },
   {
     "id": "fleetpulse",
@@ -44,8 +44,8 @@
     "checks": "Two waves delivered 19 and 5 packets. Reading the unchanged inputs again copied zero shipment rows and zero packets. One shipment had ₹24,640 freight less ₹3,600 delay and ₹20,400 spoilage deductions, leaving ₹640.",
     "limit": "Local files and SQLite simulate storage, message partitions and checkpoints. No Azure resources were used for this run.",
     "lab": "fleetpulse",
-    "source": "",
-    "demo": ""
+    "source": "https://github.com/HimanshuPandey2001/fleetpulse-azure-lakehouse-public",
+    "demo": "https://himanshupandey2001.github.io/fleetpulse-azure-lakehouse-public/"
   },
   {
     "id": "retail",
@@ -68,8 +68,8 @@
     "checks": "Two complete SQLite rebuilds produced matching metrics and three byte-identical CSV reports for daily sales, customers and categories. The check also verified one row per order.",
     "limit": "The recorded run was a full rebuild. The small example below illustrates selection rules in your browser with fresh illustrative data.",
     "lab": "retail",
-    "source": "",
-    "demo": ""
+    "source": "https://github.com/HimanshuPandey2001/retail-lakehouse-pipeline-public",
+    "demo": "https://himanshupandey2001.github.io/retail-lakehouse-pipeline-public/"
   },
   {
     "id": "crm",
@@ -92,8 +92,8 @@
     "checks": "All 15 non-empty channel combinations were compared with SQL exports. The empty state and a browser filter change were checked separately.",
     "limit": "The synthetic generator links response time and qualification. These associations cannot establish real-world causation.",
     "lab": "crm",
-    "source": "",
-    "demo": ""
+    "source": "https://github.com/HimanshuPandey2001/crm-lead-funnel-analysis-public",
+    "demo": "https://himanshupandey2001.github.io/crm-lead-funnel-analysis-public/"
   },
   {
     "id": "quickmart",
@@ -116,7 +116,7 @@
     "checks": "Checked the stored watermark, order status rules and Parquet output. The clean installation check also ran all 11 lessons outside the source directory.",
     "limit": "The feed is simulated. A strict timestamp cutoff can miss a late event. The database insert guard does not deduplicate the raw append-only file.",
     "lab": "quickmart",
-    "source": "",
-    "demo": ""
+    "source": "https://github.com/HimanshuPandey2001/python-de-zero-to-hero-public",
+    "demo": "https://himanshupandey2001.github.io/python-de-zero-to-hero-public/"
   }
 ]
