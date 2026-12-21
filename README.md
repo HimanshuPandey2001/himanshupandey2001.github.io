@@ -20,7 +20,7 @@ The page contains original browser examples and aggregate results. The Python pi
 
 ## Add or update a project
 
-[Open the editor](https://himanshupandey2001.github.io/editor.html) · [Hinglish instructions](UPDATE.md) · [Edit projects.json on GitHub](https://github.com/HimanshuPandey2001/himanshupandey2001.github.io/edit/main/docs/projects.json)
+[Open the editor](https://himanshupandey2001.github.io/editor.html) · [Edit projects.json on GitHub](https://github.com/HimanshuPandey2001/himanshupandey2001.github.io/edit/main/docs/projects.json)
 
 The editor prepares a complete JSON file locally. Only a user with repository write access can publish it. New cards use a default illustration and a detail view. Existing project IDs and interactive examples survive edits. A new custom calculator requires JavaScript. The PDF and this README are independent snapshots and can be refreshed separately.
 
